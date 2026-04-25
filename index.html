@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: Forest management in Pennsylvania, USA | Academic Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e2f;
+            --accent-light: #e0f0e4;
+            --border-light: #e2e9ed;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b2c, #2c5e2e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.2rem;
+        }
+        .passage-sub {
+            font-size: 0.75rem;
+            color: #2c6e2f;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--accent);
+            padding-left: 12px;
+            font-style: italic;
+            font-weight: 500;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-link:hover {
+            background: #e4e9f0;
+            color: #0d3b2c;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a4e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .section-letter {
+            font-weight: 800;
+            font-family: 'Inter', sans-serif;
+            color: #2c6e2f;
+            background: #e8f3e8;
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-right: 8px;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e2c;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .matching-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8rem 0;
+            font-size: 0.7rem;
+            overflow-x: auto;
+            display: block;
+        }
+        .matching-table th, .matching-table td {
+            border: 1px solid #e2e9f0;
+            padding: 8px 4px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .matching-table th:first-child, .matching-table td:first-child {
+            text-align: left;
+            background: #fefaf0;
+            font-weight: 600;
+        }
+        .matching-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            font-size: 0.7rem;
+        }
+        .radio-cell input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--accent);
+            margin: 0;
+        }
+        .match-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 14px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .statement {
+            flex: 3;
+            font-size: 0.75rem;
+            background: #faf9fe;
+            padding: 6px 12px;
+            border-radius: 18px;
+            line-height: 1.4;
+        }
+        .select-cut {
+            width: 200px;
+            padding: 6px 8px;
+            border-radius: 40px;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .summary-input {
+            display: inline-block;
+            width: 120px;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 5px 8px;
+            font-size: 0.7rem;
+            border-radius: 40px;
+            border: 1.5px solid #d0dae5;
+            text-align: center;
+            background: white;
+            font-weight: 500;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44,110,47,0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5621;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e2c, #173224);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255,255,245,0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 12px;
+            padding: 5px 10px;
+            margin-top: 6px;
+            font-size: 0.65rem;
+        }
+        hr {
+            margin: 14px 0;
+            border-color: #e2e9f0;
+        }
+        .summary-heading {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.75rem;
+            text-align: center;
+            color: #1f3e2c;
+            background: #eef2fa;
+            display: inline-block;
+            width: auto;
+            padding: 4px 14px;
+            border-radius: 30px;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+        }
+        /* No bold styling for passage terms */
+        .term {
+            font-weight: normal;
+        }
+        .ins-note {
+            font-size: 0.7rem;
+            background: #fff3e0;
+            padding: 6px 12px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (bold removed) -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-tree"></i> Forest management in Pennsylvania, USA</h1>
+            <div class="passage-sub">How managing low-quality wood (also known as low-use wood) for bioenergy can encourage sustainable forest management</div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 1rem;">
+                <a href="https://www.facebook.com/nvtielts/" target="_blank" class="brand-link"><i class="fab fa-facebook"></i> Nguyễn Văn Thắng</a>
+                <span class="badge-passage"><i class="fas fa-paragraph"></i> 7 paragraphs (A–G)</span>
+            </div>
+        </div>
+
+        <p><strong class="section-letter">A.</strong> A tree's 'value' depends on several factors including its species, size, form, condition, quality, function, and accessibility, and depends on the management goals for a given forest. The same tree can be valued very differently by each person who looks at it. A large, straight black cherry tree has high value as timber to be cut into logs or made into furniture, but for a landowner more interested in wildlife habitat, the real value of that stem (or trunk) may be the food it provides to animals. Likewise, if the tree suffers from black knot disease, its value for timber decreases, but to a woodworker interested in making bowls, it brings an opportunity for a unique and beautiful piece of art.</p>
+        
+        <p><strong class="section-letter">B.</strong> In the past, Pennsylvania landowners were solely interested in the value of their trees as high-quality timber. The norm was to remove the stems of highest quality and leave behind poorly formed trees that were not as well suited to the site where they grew. This practice, called 'high-grading', has left a legacy of 'low-use wood' in the forests. Some people even call these 'junk trees', and they are abundant in Pennsylvania. These trees have lower economic value for traditional timber markets, compete for growth with higher-value trees, shade out desirable regeneration and decrease the health of a stand, leaving it more vulnerable to poor weather and disease. Management that specifically targets low-use wood can help landowners manage these forest health issues, and wood energy markets help promote this.</p>
+        
+        <p><strong class="section-letter">C.</strong> Wood energy markets can accept less expensive wood material of lower quality than would be suitable for traditional timber markets. Most wood used for energy in Pennsylvania is used to produce heat or electricity through combustion. Many schools and hospitals use wood boiler systems to heat and power their facilities, many homes are primarily heated with wood, and some coal plants incorporate wood into their coal streams to produce electricity. Wood can also be gasified for electrical generation and can even be made into liquid fuels like ethanol and gasoline for lorries and cars. All these products are made primarily from low-use wood. Several tree- and plant-cutting approaches, which could greatly improve the long-term quality of a forest, focus strongly or solely on the use of wood for those markets.</p>
+        
+        <p><strong class="section-letter">D.</strong> One such approach is called a Timber Stand Improvement (TSI) Cut. In a TSI Cut, really poor-quality tree and plant material is cut down to allow more space, light, and other resources to the highest-valued stems that remain. Removing invasive plants might be another primary goal of a TSI Cut. The stems that are left behind might then grow in size and develop more foliage and larger crowns or tops that produce more coverage for wildlife; they have a better chance to regenerate in a less crowded environment. TSI Cuts can be tailored to one farmer's specific management goals for his or her land.</p>
+        
+        <p><strong class="section-letter">E.</strong> Another approach that might yield a high amount of low-use wood is a Salvage Cut. With the many pests and pathogens visiting forests including hemlock woolly adelgid, Asian longhorned beetle, emerald ash borer, and gypsy moth, to name just a few, it is important to remember that those working in the forests can help ease these issues through cutting procedures. These types of cut reduce the number of sick trees and seek to manage the future spread of a pest problem. They leave vigorous trees that have stayed healthy enough to survive the outbreak.</p>
+        
+        <p><strong class="section-letter">F.</strong> A Shelterwood Cut, which only takes place in a mature forest that has already been thinned several times, involves removing all the mature trees when other seedlings have become established. This then allows the forester to decide which tree species are regenerated. It leaves a young forest where all trees are at a similar point in their growth. It can also be used to develop a two-tier forest so that there are two harvests and the money that comes in is spread out over a decade or more.</p>
+        
+        <p><strong class="section-letter">G.</strong> Thinnings and dense and dead wood removal for fire prevention also center on the production of low-use wood. However, it is important to remember that some retention of what many would classify as low-use wood is very important. The tops of trees that have been cut down should be left on the site so that their nutrients cycle back into the soil. In addition, trees with many cavities are extremely important habitats for insect predators like woodpeckers, bats and small mammals. They help control problem insects and increase the health and resilience of the forest. It is also important to remember that not all small trees are low-use. For example, many species like hawthorn provide food for wildlife. Finally, rare species of trees in a forest should also stay behind as they add to its structural diversity.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION (unchanged) -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE (Q14–26)</span>
+            <span id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <!-- Questions 14–18 -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 14–18</div>
+                <div class="ins-note">
+                    Reading Passage 2 has seven paragraphs, <strong>A–G</strong>.<br>
+                    Which paragraph contains the following information?<br>
+                    Write the correct letter, <strong>A–G</strong>, in boxes 14–18 on your answer sheet.<br>
+                    <strong>NB</strong> You may use any letter more than once.
+                </div>
+                <table class="matching-table">
+                    <thead><tr><th>Question</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>14.</strong> bad outcomes for a forest when people focus only on its financial reward</td>
+                            <td class="radio-cell"><input type="radio" name="q14" value="A"></td><td class="radio-cell"><input type="radio" name="q14" value="B"></td>
+                            <td class="radio-cell"><input type="radio" name="q14" value="C"></td><td class="radio-cell"><input type="radio" name="q14" value="D"></td>
+                            <td class="radio-cell"><input type="radio" name="q14" value="E"></td><td class="radio-cell"><input type="radio" name="q14" value="F"></td><td class="radio-cell"><input type="radio" name="q14" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-14" class="explanation-box"></div></td></tr>
+                        <tr><td><strong>15.</strong> reference to the aspects of any tree that contribute to its worth</td>
+                            <td class="radio-cell"><input type="radio" name="q15" value="A"></td><td class="radio-cell"><input type="radio" name="q15" value="B"></td>
+                            <td class="radio-cell"><input type="radio" name="q15" value="C"></td><td class="radio-cell"><input type="radio" name="q15" value="D"></td>
+                            <td class="radio-cell"><input type="radio" name="q15" value="E"></td><td class="radio-cell"><input type="radio" name="q15" value="F"></td><td class="radio-cell"><input type="radio" name="q15" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-15" class="explanation-box"></div></td></tr>
+                        <tr><td><strong>16.</strong> mention of the potential use of wood to help run vehicles</td>
+                            <td class="radio-cell"><input type="radio" name="q16" value="A"></td><td class="radio-cell"><input type="radio" name="q16" value="B"></td>
+                            <td class="radio-cell"><input type="radio" name="q16" value="C"></td><td class="radio-cell"><input type="radio" name="q16" value="D"></td>
+                            <td class="radio-cell"><input type="radio" name="q16" value="E"></td><td class="radio-cell"><input type="radio" name="q16" value="F"></td><td class="radio-cell"><input type="radio" name="q16" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-16" class="explanation-box"></div></td></tr>
+                        <tr><td><strong>17.</strong> examples of insects that attack trees</td>
+                            <td class="radio-cell"><input type="radio" name="q17" value="A"></td><td class="radio-cell"><input type="radio" name="q17" value="B"></td>
+                            <td class="radio-cell"><input type="radio" name="q17" value="C"></td><td class="radio-cell"><input type="radio" name="q17" value="D"></td>
+                            <td class="radio-cell"><input type="radio" name="q17" value="E"></td><td class="radio-cell"><input type="radio" name="q17" value="F"></td><td class="radio-cell"><input type="radio" name="q17" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-17" class="explanation-box"></div></td></tr>
+                        <tr><td><strong>18.</strong> an alternative name for trees that produce low-use wood</td>
+                            <td class="radio-cell"><input type="radio" name="q18" value="A"></td><td class="radio-cell"><input type="radio" name="q18" value="B"></td>
+                            <td class="radio-cell"><input type="radio" name="q18" value="C"></td><td class="radio-cell"><input type="radio" name="q18" value="D"></td>
+                            <td class="radio-cell"><input type="radio" name="q18" value="E"></td><td class="radio-cell"><input type="radio" name="q18" value="F"></td><td class="radio-cell"><input type="radio" name="q18" value="G"></td>
+                        </tr>
+                        <tr><td colspan="8"><div id="exp-18" class="explanation-box"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Questions 19–21: Timber cuts -->
+            <div class="quiz-card">
+                <div class="section-title">🪵 Questions 19–21</div>
+                <div class="ins-note">
+                    Look at the following purposes (<strong>Questions 19–21</strong>) and the list of timber cuts below.<br>
+                    Match each purpose with the correct timber cut, <strong>A, B or C</strong>.<br>
+                    Write the correct letter in boxes 19–21 on your answer sheet.<br>
+                    <strong>NB</strong> You may use any letter more than once.<br><br>
+                    <strong>List of Timber Cuts</strong><br>
+                    <strong>A</strong> — a TSI Cut &nbsp;&nbsp; <strong>B</strong> — a Salvage Cut &nbsp;&nbsp; <strong>C</strong> — a Shelterwood Cut
+                </div>
+                <div id="timber-matching">
+                    <div class="match-item"><div class="statement"><strong>19.</strong> to remove trees that are diseased</div>
+                    <select class="select-cut" data-q="19"><option value="">— Select cut —</option><option value="A">A. TSI Cut</option><option value="B">B. Salvage Cut</option><option value="C">C. Shelterwood Cut</option></select></div>
+                    <div id="exp-19" class="explanation-box"></div>
+                    <div class="match-item"><div class="statement"><strong>20.</strong> to generate income across a number of years</div>
+                    <select class="select-cut" data-q="20"><option value="">— Select cut —</option><option value="A">A. TSI Cut</option><option value="B">B. Salvage Cut</option><option value="C">C. Shelterwood Cut</option></select></div>
+                    <div id="exp-20" class="explanation-box"></div>
+                    <div class="match-item"><div class="statement"><strong>21.</strong> to create a forest whose trees are close in age</div>
+                    <select class="select-cut" data-q="21"><option value="">— Select cut —</option><option value="A">A. TSI Cut</option><option value="B">B. Salvage Cut</option><option value="C">C. Shelterwood Cut</option></select></div>
+                    <div id="exp-21" class="explanation-box"></div>
+                </div>
+            </div>
+
+            <!-- Questions 22–26: Sentence completion -->
+            <div class="quiz-card">
+                <div class="section-title">📝 Questions 22–26</div>
+                <div class="ins-note">
+                    Complete the sentences below.<br>
+                    Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>
+                    Write your answers in boxes 22–26 on your answer sheet.
+                </div>
+                <div class="summary-heading" style="margin-bottom: 12px;">🌲 Forest management & conservation</div>
+                <div style="font-size:0.73rem; line-height:1.55;">
+                    Some dead wood is removed to avoid the possibility of 
+                    <span class="summary-input"><input type="text" id="inp-22" placeholder="22"></span>.<br><br>
+                    The <span class="summary-input"><input type="text" id="inp-23" placeholder="23"></span> from the tops of cut trees can help improve soil quality.<br><br>
+                    Some damaged trees should be left, as their <span class="summary-input"><input type="text" id="inp-24" placeholder="24"></span> provide habitats for a range of creatures.<br><br>
+                    Some trees that are small, such as <span class="summary-input"><input type="text" id="inp-25" placeholder="25"></span>, are a source of food for animals and insects.<br><br>
+                    Any trees that are <span class="summary-input"><input type="text" id="inp-26" placeholder="26"></span> should be left to grow, as they add to the variety of species in the forest.
+                </div>
+                <div id="exp-summary" class="explanation-box"></div>
+            </div>
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // CORRECT ANSWERS
+    const CORRECT = {
+        q14: "B", q15: "A", q16: "C", q17: "E", q18: "B",
+        q19: "B", q20: "C", q21: "C",
+        q22: "fire", q23: "nutrients", q24: "cavities", q25: "hawthorn", q26: "rare"
+    };
+
+    let submitted = false;
+
+    function getRadioValue(name) {
+        const radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : "";
+    }
+
+    function collectAnswers() {
+        return {
+            q14: getRadioValue("q14"), q15: getRadioValue("q15"), q16: getRadioValue("q16"), q17: getRadioValue("q17"), q18: getRadioValue("q18"),
+            q19: document.querySelector(`.select-cut[data-q="19"]`)?.value || "",
+            q20: document.querySelector(`.select-cut[data-q="20"]`)?.value || "",
+            q21: document.querySelector(`.select-cut[data-q="21"]`)?.value || "",
+            q22: document.getElementById("inp-22")?.value.trim().toLowerCase() || "",
+            q23: document.getElementById("inp-23")?.value.trim().toLowerCase() || "",
+            q24: document.getElementById("inp-24")?.value.trim().toLowerCase() || "",
+            q25: document.getElementById("inp-25")?.value.trim().toLowerCase() || "",
+            q26: document.getElementById("inp-26")?.value.trim().toLowerCase() || ""
+        };
+    }
+
+    function getDetailedExplanation(qNum, userAns, correctAns) {
+        const explanations = {
+            14: "Paragraph B describes 'high-grading' – focusing solely on high-value timber. The negative consequences are listed: 'compete for growth, shade out desirable regeneration, decrease health, leave vulnerable to poor weather and disease.' These are the bad outcomes when people focus only on financial reward.",
+            15: "Paragraph A opens with: 'A tree's value depends on several factors including its species, size, form, condition, quality, function, and accessibility.' This directly lists the aspects that contribute to a tree's worth.",
+            16: "Paragraph C: 'Wood can also be gasified ... and can even be made into liquid fuels like ethanol and gasoline for lorries and cars.' This explicitly mentions using wood to run vehicles.",
+            17: "Paragraph E names insects: 'hemlock woolly adelgid, Asian longhorned beetle, emerald ash borer, and gypsy moth.' These are clear examples of insects that attack trees.",
+            18: "Paragraph B: 'Some people even call these 'junk trees'' – 'junk trees' is the alternative name for low-use wood.",
+            19: "A Salvage Cut (B) is described in paragraph E: 'These types of cut reduce the number of sick trees' → removing diseased trees.",
+            20: "Shelterwood Cut (C) – paragraph F: 'the money that comes in is spread out over a decade or more' → generating income across years.",
+            21: "Shelterwood Cut (C) – paragraph F: 'leaves a young forest where all trees are at a similar point in their growth' → trees close in age.",
+            22: "Paragraph G: 'Thinnings and dense and dead wood removal for fire prevention' → dead wood removed to avoid 'fire'.",
+            23: "Paragraph G: 'tops of trees ... so that their nutrients cycle back into the soil' → 'nutrients'.",
+            24: "Paragraph G: 'trees with many cavities are extremely important habitats' → 'cavities'.",
+            25: "Paragraph G: 'many species like hawthorn provide food for wildlife' → 'hawthorn'.",
+            26: "Paragraph G: 'rare species of trees ... should also stay behind' → 'rare'."
+        };
+        let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        let userDisplay = (userAns === "") ? "(not answered)" : userAns;
+        let base = `<strong>${status}</strong><br>Your answer: "${userDisplay}" | Correct: "${correctAns}"<br><br>`;
+        return base + `<strong>📖 Explanation:</strong> ${explanations[qNum]}`;
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+
+        for (let i = 14; i <= 18; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getDetailedExplanation(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+        for (let i = 19; i <= 21; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getDetailedExplanation(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+        let summaryHtml = `<strong>📋 Detailed explanations for 22–26</strong><br>`;
+        let summaryScore = 0;
+        const sumList = [22,23,24,25,26];
+        for (let i of sumList) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            const ok = (userAns === correct);
+            if (ok) summaryScore++;
+            summaryHtml += `<p><strong>${i}.</strong> Your: "${userAns || 'blank'}" → ${ok ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}</p>`;
+            summaryHtml += `<div class="word-detail">${getDetailedExplanation(i, userAns, correct)}</div>`;
+        }
+        totalScore += summaryScore;
+        const summaryExp = document.getElementById("exp-summary");
+        if (summaryExp) {
+            summaryExp.innerHTML = summaryHtml;
+            summaryExp.classList.add("show");
+        }
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 13`;
+        document.querySelectorAll('input[type="radio"], input[type="text"], select, .btn-submit').forEach(el => {
+            if (el.id !== "resetQuizBtn") el.disabled = true;
+        });
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        for (let i = 14; i <= 18; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(radio => radio.checked = false);
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) expDiv.classList.remove("show");
+        }
+        for (let i = 19; i <= 21; i++) {
+            const sel = document.querySelector(`.select-cut[data-q="${i}"]`);
+            if (sel) sel.value = "";
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) expDiv.classList.remove("show");
+        }
+        for (let i = 22; i <= 26; i++) {
+            const inp = document.getElementById(`inp-${i}`);
+            if (inp) inp.value = "";
+        }
+        const summaryExp = document.getElementById("exp-summary");
+        if (summaryExp) summaryExp.classList.remove("show");
+        document.querySelectorAll('input[type="radio"], input[type="text"], select').forEach(el => el.disabled = false);
+        const submitBtn = document.getElementById("submitBtn");
+        if (submitBtn) submitBtn.disabled = false;
+        document.getElementById("scoreDisplay").innerText = "0 / 13";
+    }
+
+    document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+    document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
